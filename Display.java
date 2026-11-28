@@ -35,6 +35,9 @@ public class Display extends JPanel {
         g.setColor(Color.WHITE);
         g.drawString("RAINBEAT", 350, 100);
 
+        g.drawString("Hits: " + game.getChart().getHits(), 10, 30);
+        g.drawString("Misses: " + game.getChart().getMisses(), 10, 40); 
+
         for (int i = 0; i < 4; i++) {
             int x = START_X + i * LANE_WIDTH;
 

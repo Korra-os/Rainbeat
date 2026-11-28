@@ -14,6 +14,9 @@ import java.util.Comparator;
 public class Chart {
     private final List<Note> upcomingNotes;
     private final List<Note> activeNotes;
+// Stats
+    private int hits = 0;
+    private int misses = 0;
 
     public Chart(List<Note> notes) {
         upcomingNotes = new ArrayList<>(notes);
@@ -32,7 +35,51 @@ public class Chart {
             }
         }
     }
+
+    public boolean hitNote(int lane, long currentTime, long hitWindow) {
+        Note closestNote = null;
+        long closestDifference = Long.MAX_VALUE;
+        for (Note note : activeNotes) {
+            if (note.getLane() != lane) {
+                continue;
+            }
+
+            long difference = Math.abs(currentTime - note.getHitTime());
+            if (difference <= hitWindow && difference < closestDifference) {
+                closestNote = note;
+                closestDifference = difference;
+            }
+        }
+        if (closestNote != null) {
+            activeNotes.remove(closestNote);
+            hits++;
+            return true;
+        }
+        return false;
+    }
+
+    public void checkMisses(long currentTime, long hitWindow) {
+        for (int i = activeNotes.size() - 1; i >= 0; i--) {
+            Note note = activeNotes.get(i);
+            if (currentTime > note.getHitTime() + hitWindow) {
+                activeNotes.remove(i);
+                misses++;
+            }
+        }
+    }
+
     public List<Note> getActiveNotes() {
         return activeNotes;
     }
+    public int getHits() {
+        return hits;
+    }
+    public int getMisses() {
+        return misses;
+    }
+
+    public boolean isFinished() {
+        return upcomingNotes.isEmpty() && activeNotes.isEmpty();
+    }
 }
+

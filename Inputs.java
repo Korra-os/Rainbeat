@@ -11,24 +11,38 @@ import java.awt.event.KeyListener;
  */
 
 public class Inputs implements KeyListener {
-   
+
+    private final Game game;
+
+    public Inputs(Game game) {
+        this.game = game;
+    }
+
     @Override
     public void keyPressed(KeyEvent e) {
         int key = e.getKeyCode();
+        int lane = -1;
 
 // Default Keybinds DFJK
 
         if (key == KeyEvent.VK_D) {
-            System.out.println("Lane 1");
+            lane = 0;
         }
         if (key == KeyEvent.VK_F) {
-            System.out.println("Lane 2");
+            lane = 1;
         }
         if (key == KeyEvent.VK_J) {
-            System.out.println("Lane 3");
+            lane = 2;
         }
         if (key == KeyEvent.VK_K) {
-            System.out.println("Lane 4");
+            lane = 3;
+        }
+
+        if (lane != -1) {
+            boolean hit = game.pressLane(lane);
+            if (hit) {
+                System.out.println("Hit");
+            }
         }
     }
 
