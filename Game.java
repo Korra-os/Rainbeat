@@ -12,9 +12,12 @@ import javax.swing.JFrame;
 public class Game {
     private final JFrame window;
     private final Display panel;
+
     public Game() {
         window = new JFrame("Rainbeat");
         panel = new Display();
+
+        panel.addKeyListener(new Inputs());
 
         window.add(panel);
         window.setSize(800, 600);
