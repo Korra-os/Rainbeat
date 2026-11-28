@@ -41,12 +41,14 @@ public class Game {
         panel = new Display(this);
 
         panel.addKeyListener(new Inputs(this));
+        panel.setFocusable(true);
 
         window.add(panel);
         window.setSize(800, 600);
         window.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         window.setResizable(false);
         window.setVisible(true);
+        panel.requestFocusInWindow();
 
         Timer timer = new Timer(16, e -> update());
         timer.start();
