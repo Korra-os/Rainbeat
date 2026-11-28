@@ -1,4 +1,7 @@
 import javax.swing.JFrame;
+import javax.swing.Timer;
+import java.util.ArrayList;
+import java.util.List;
 
 /*
  * Game.java
@@ -12,10 +15,28 @@ import javax.swing.JFrame;
 public class Game {
     private final JFrame window;
     private final Display panel;
+    private final Chart chart;
+    private final long startTime;
 
+    public static final long TRAVEL_TIME = 2000;
     public Game() {
+// Falling Note Test
+        List<Note> notes = new ArrayList<>();
+// Note Config
+        notes.add(new Note(0, 3000));
+        notes.add(new Note(1, 3500));
+        notes.add(new Note(2, 4000));
+        notes.add(new Note(3, 4500));
+        notes.add(new Note(0, 5000));
+        notes.add(new Note(2, 5500));
+        notes.add(new Note(1, 6000));
+        notes.add(new Note(3, 6500));
+
+        chart = new Chart(notes);
+        startTime = System.currentTimeMillis();
+// End Test
         window = new JFrame("Rainbeat");
-        panel = new Display();
+        panel = new Display(this);
 
         panel.addKeyListener(new Inputs());
 
@@ -24,5 +45,21 @@ public class Game {
         window.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         window.setResizable(false);
         window.setVisible(true);
+
+        Timer timer = new Timer(16, e -> update());
+        timer.start();
+    }
+
+    private void update() {
+        long elapsed = System.currentTimeMillis() - startTime;
+        chart.spawnNotes(elapsed, TRAVEL_TIME);
+        panel.repaint();
+    }
+
+    public Chart getChart() {
+        return chart;
+    }
+    public long getElapsedTime() {
+        return System.currentTimeMillis() - startTime;
     }
 }
