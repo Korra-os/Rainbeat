@@ -45,7 +45,7 @@ public class Game {
 
     private Chart loadChart() {
         try {
-            return new Chart(Chart.loadNotes("chart1.txt"));
+            return new Chart(Chart.loadNotes("sample.txt"));
         } catch (IOException e) {
             System.out.println("Could not load chart: " + e.getMessage());
             return new Chart(new ArrayList<>());

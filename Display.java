@@ -1,5 +1,6 @@
 import javax.swing.JPanel;
 import java.awt.Graphics;
+import java.awt.Graphics2D;
 import java.awt.Color;
 
 /*
@@ -16,6 +17,8 @@ public class Display extends JPanel {
     private static final int START_X = 150;
     private static final int HIT_LINE_Y = 480;
     private static final int NOTE_SIZE = 50;
+    private static final int TOP = 80;
+    private static final int BOTTOM = 480;
 
     private final Game game;
 
@@ -32,22 +35,65 @@ public class Display extends JPanel {
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
 
+// Game Title
+
+        String title = "RAINBEAT";
+        int centerX = START_X + (4 * LANE_WIDTH) / 2;
+
         g.setColor(Color.WHITE);
-        g.drawString("RAINBEAT", 350, 100);
+        g.drawString(title, centerX - g.getFontMetrics().stringWidth(title) / 2, 65);
 
-        g.drawString("Hits: " + game.getChart().getHits(), 10, 30);
-        g.drawString("Misses: " + game.getChart().getMisses(), 10, 40); 
+// Hit + Miss Counter
 
-        for (int i = 0; i < 4; i++) {
+        String hits = "Hits: " + game.getChart().getHits();
+        String misses = "Misses: " + game.getChart().getMisses();
+
+        int laneCenterY = (TOP + BOTTOM) / 2;
+        g.drawString(hits, 10, laneCenterY - 5);
+        g.drawString(misses, 10, laneCenterY + 10); 
+
+// Lane Borders
+
+        g.setColor(Color.WHITE);
+        g.drawRect(START_X, TOP, 4 * LANE_WIDTH, BOTTOM - TOP);
+
+// Lane Dividers
+
+        for (int i = 1; i < 4; i++) {
             int x = START_X + i * LANE_WIDTH;
 
             g.setColor(laneColors[i]);
-            g.drawRect(x, 80, LANE_WIDTH, 400);
+            g.drawLine(x, TOP, x, BOTTOM);
+        }
+
+// Visual Hitbox
+
+        for (int i = 0; i < 4; i++) {
+            int x = START_X + i * LANE_WIDTH + 25;
+            int y = HIT_LINE_Y - NOTE_SIZE / 2;
+
+            g.setColor(laneColors[i]);
+            g.drawRect(x, y, NOTE_SIZE, NOTE_SIZE);
         }
 // Hit Line
+
         g.setColor(Color.WHITE);
         g.drawLine(START_X, HIT_LINE_Y, START_X + 4 * LANE_WIDTH, HIT_LINE_Y);
+
+// Keybinds
+
+        String[] keys = {"D", "F", "J", "K"};
+
+        for (int i = 0; i < 4; i++) {
+            int x = START_X + i * LANE_WIDTH + LANE_WIDTH / 2;
+            x -= g.getFontMetrics().stringWidth(keys[i]) / 2;
+
+            g.setColor(Color.WHITE);
+            g.drawString(keys[i], x, BOTTOM + 40);
+        }
+
 // Falling Notes
+
         for (Note note : game.getChart().getActiveNotes()) {
             int x = START_X + note.getLane() * LANE_WIDTH + 25;
             int y = note.getY(game.getElapsedTime(), Game.TRAVEL_TIME, HIT_LINE_Y);
