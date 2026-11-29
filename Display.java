@@ -1,7 +1,7 @@
 import javax.swing.JPanel;
 import java.awt.Graphics;
-import java.awt.Graphics2D;
 import java.awt.Color;
+import javax.swing.JButton;
 
 /*
  * Display.java
@@ -22,6 +22,14 @@ public class Display extends JPanel {
 
     private final Game game;
 
+// Buttons
+
+    private final JButton startButton;
+    private final JButton exitButton;
+    private final JButton menuButton;
+
+// Lane Colors
+
     private final Color[] laneColors = {
         new Color(255, 0, 0), new Color(0, 255, 0), new Color(0, 0, 255), new Color(255, 255, 0)
     };
@@ -29,12 +37,58 @@ public class Display extends JPanel {
     public Display(Game game) {
         this.game = game;
         setBackground(Color.BLACK);
+        setLayout(null);
+
+        startButton = new JButton("Start Song");
+        exitButton = new JButton("Exit");
+        menuButton = new JButton ("Back to Menu");
+
+        startButton.setBounds(325, 280, 150, 40);
+        exitButton.setBounds(325, 340, 150, 40);
+        menuButton.setBounds(325, 340, 150, 40);
+
+        startButton.addActionListener(e -> game.startSong());
+        exitButton.addActionListener(e -> game.exitGame());
+        menuButton.addActionListener(e -> game.showMenu());
+        add(startButton);
+        add(exitButton);
+        add(menuButton);
+
+        updateScreen();
+    }
+
+    public void updateScreen() {
+        boolean menu = game.getScreen() == 0;
+        boolean complete = game.getScreen() == 2;
+
+        startButton.setVisible(menu);
+        exitButton.setVisible(menu);
+        menuButton.setVisible(complete);
+
+        repaint();
     }
 
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
 
+// Screens
+
+        if (game.getScreen() == 0) {
+            String title = "RAINBEAT";
+            g.setColor(Color.WHITE);
+            g.drawString(title, 400 - g.getFontMetrics().stringWidth(title) / 2, 200);
+        } else if (game.getScreen() == 1) {
+            drawGameplay(g);
+        } else if (game.getScreen() == 2) {
+            String title = "Song Complete";
+            g.setColor(Color.WHITE);
+            g.drawString(title, 400 - g.getFontMetrics().stringWidth(title) / 2, 200);
+            g.drawString("Hits: " + game.getChart().getHits(), 350, 250);
+            g.drawString("Misses: " + game.getChart().getMisses(), 350, 275);
+        }
+    }
+    private void drawGameplay(Graphics g) {
 // Game Title
 
         String title = "RAINBEAT";

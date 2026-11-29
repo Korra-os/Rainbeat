@@ -13,19 +13,21 @@ import java.io.IOException;
  */
 
 public class Game {
+    private static final int MENU = 0;
+    private static final int PLAYING = 1;
+    private static final int COMPLETE = 2;
+
     private final JFrame window;
     private final Display panel;
-    private final Chart chart;
-    private final long startTime;
 
-    public static final long TRAVEL_TIME = 2000;
+    private Chart chart;
+    private long startTime;
+    private int screen = MENU;
+
+    public static final long TRAVEL_TIME = 1500;
     public static final long HIT_WINDOW = 150;
 
     public Game() {
-
-        chart = loadChart();
-        startTime = System.currentTimeMillis();
-
         window = new JFrame("Rainbeat");
         panel = new Display(this);
 
@@ -37,7 +39,6 @@ public class Game {
         window.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         window.setResizable(false);
         window.setVisible(true);
-        panel.requestFocusInWindow();
 
         Timer timer = new Timer(16, e -> update());
         timer.start();
@@ -52,14 +53,44 @@ public class Game {
         }
     }
 
+    public void showMenu() {
+        screen = MENU;
+        panel.updateScreen();
+    }
+
+    public void startSong() {
+        chart = loadChart();
+        startTime = System.currentTimeMillis();
+        screen = PLAYING;
+
+        panel.updateScreen();
+        panel.requestFocusInWindow();
+    }
+
+    public void exitGame() {
+        System.exit(0);
+    }
+
     private void update() {
-        long elapsed = System.currentTimeMillis() - startTime;
+        if (screen != PLAYING) {
+            return;
+        }
+
+        long elapsed = getElapsedTime();
         chart.spawnNotes(elapsed, TRAVEL_TIME);
         chart.checkMisses(elapsed, HIT_WINDOW);
+
+        if (chart.isFinished()) {
+            screen = COMPLETE;
+            panel.updateScreen();
+        }
         panel.repaint();
     }
 
     public boolean pressLane(int lane) {
+        if (screen != PLAYING) {
+            return false;
+        }
         boolean hit = chart.hitNote(lane, getElapsedTime(), HIT_WINDOW);
         panel.repaint();
         return hit;
@@ -70,5 +101,8 @@ public class Game {
     }
     public long getElapsedTime() {
         return System.currentTimeMillis() - startTime;
+    }
+    public int getScreen() {
+        return screen;
     }
 }
