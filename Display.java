@@ -76,10 +76,11 @@ public class Display extends JPanel {
 
         for (int i = 0; i < 4; i++) {
             int x = START_X + i * LANE_WIDTH + LANE_WIDTH / 2;
-            x -= g.getFontMetrics().stringWidth(keys[i] / 2;
+            x -= g.getFontMetrics().stringWidth(keys[i]) / 2;
 
             g.setColor(Color.WHITE);
             g.drawString(keys[i], x, BOTTOM + 40);
+        }
 
 // Falling Notes
 
