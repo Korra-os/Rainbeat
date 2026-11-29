@@ -70,7 +70,7 @@ public class Display extends JPanel {
 
         for (int i = 0; i < 4; i++) {
             int x = START_X + i * LANE_WIDTH + 25;
-            int y = HIT_LINE_Y - NOTE_SIZE;
+            int y = HIT_LINE_Y - NOTE_SIZE / 2;
 
             g.setColor(laneColors[i]);
             g.drawRect(x, y, NOTE_SIZE, NOTE_SIZE);
