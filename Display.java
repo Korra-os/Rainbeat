@@ -47,19 +47,30 @@ public class Display extends JPanel {
         String hits = "Hits: " + game.getChart().getHits();
         String misses = "Misses: " + game.getChart().getMisses();
 
-        g.drawString(hits, centerX - g.getFontMetrics().stringWidth(hits) / 2, 555);
-        g.drawString(misses, centerX - g.getFontMetrics().stringWidth(misses) / 2, 570); 
+        g.drawString(hits, 10, laneCenterY - 5);
+        g.drawString(misses, 10, laneCenterY + 10); 
+
+// Lane Borders
+
+        g.setColor(Color.WHITE);
+        g.drawRect(START_X, TOP, 4 * LANE_WIDTH, BOTTOM - TOP);
+
+// Lane Dividers
 
         for (int i = 0; i < 4; i++) {
             int x = START_X + i * LANE_WIDTH;
 
             g.setColor(laneColors[i]);
-            g.drawRect(x, 80, LANE_WIDTH, 400);
+            g.drawLine(x, TOP, x, BOTTOM);
         }
+
 // Hit Line
+
         g.setColor(Color.WHITE);
         g.drawLine(START_X, HIT_LINE_Y, START_X + 4 * LANE_WIDTH, HIT_LINE_Y);
+
 // Falling Notes
+
         for (Note note : game.getChart().getActiveNotes()) {
             int x = START_X + note.getLane() * LANE_WIDTH + 25;
             int y = note.getY(game.getElapsedTime(), Game.TRAVEL_TIME, HIT_LINE_Y);
