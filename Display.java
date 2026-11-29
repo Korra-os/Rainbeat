@@ -1,5 +1,6 @@
 import javax.swing.JPanel;
 import java.awt.Graphics;
+import java.awt.Graphics2D;
 import java.awt.Color;
 
 /*
@@ -58,7 +59,7 @@ public class Display extends JPanel {
 
 // Lane Dividers
 
-        for (int i = 0; i < 4; i++) {
+        for (int i = 1; i < 4; i++) {
             int x = START_X + i * LANE_WIDTH;
 
             g.setColor(laneColors[i]);
@@ -67,8 +68,12 @@ public class Display extends JPanel {
 
 // Hit Line
 
-        g.setColor(Color.WHITE);
-        g.drawLine(START_X, HIT_LINE_Y, START_X + 4 * LANE_WIDTH, HIT_LINE_Y);
+        Graphics2D g2 = (Graphics2D) g;
+
+        g2.setColor(Color.WHITE);
+        g2.setStroke(new java.awt.BasicStroke(2));
+        g2.drawLine(START_X, HIT_LINE_Y, START_X + 4 * LANE_WIDTH, HIT_LINE_Y);
+        g2.setStroke(new java.awt.BasicStroke(1));
 
 // Keybinds
 
