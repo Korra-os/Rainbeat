@@ -16,6 +16,8 @@ public class Display extends JPanel {
     private static final int START_X = 150;
     private static final int HIT_LINE_Y = 480;
     private static final int NOTE_SIZE = 50;
+    private static final int TOP = 80;
+    private static final int BOTTOM = 480;
 
     private final Game game;
 
@@ -32,11 +34,21 @@ public class Display extends JPanel {
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
 
-        g.setColor(Color.WHITE);
-        g.drawString("RAINBEAT", 350, 100);
+// Game Title
 
-        g.drawString("Hits: " + game.getChart().getHits(), 10, 30);
-        g.drawString("Misses: " + game.getChart().getMisses(), 10, 40); 
+        String title = "RAINBEAT";
+        int centerX = START_X + (4 * LANE_WIDTH) / 2;
+
+        g.setColor(Color.WHITE);
+        g.drawString(title, centerX - g.getFontMetrics().stringWidth(title) / 2, 65);
+
+// Hit + Miss Counter
+
+        String hits = "Hits: " + game.getChart().getHits();
+        String misses = "Misses: " + game.getChart().getMisses();
+
+        g.drawString(hits, centerX - g.getFontMetrics().stringWidth(hits) / 2, 555);
+        g.drawString(misses, centerX - g.getFontMetrics().stringWidth(misses) / 2, 570); 
 
         for (int i = 0; i < 4; i++) {
             int x = START_X + i * LANE_WIDTH;
