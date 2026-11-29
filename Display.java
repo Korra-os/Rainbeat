@@ -70,6 +70,17 @@ public class Display extends JPanel {
         g.setColor(Color.WHITE);
         g.drawLine(START_X, HIT_LINE_Y, START_X + 4 * LANE_WIDTH, HIT_LINE_Y);
 
+// Keybinds
+
+        String[] keys = {"D", "F", "J", "K"};
+
+        for (int i = 0; i < 4; i++) {
+            int x = START_X + i * LANE_WIDTH + LANE_WIDTH / 2;
+            x -= g.getFontMetrics().stringWidth(keys[i] / 2;
+
+            g.setColor(Color.WHITE);
+            g.drawString(keys[i], x, BOTTOM + 40);
+
 // Falling Notes
 
         for (Note note : game.getChart().getActiveNotes()) {
