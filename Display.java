@@ -66,14 +66,19 @@ public class Display extends JPanel {
             g.drawLine(x, TOP, x, BOTTOM);
         }
 
+// Visual Hitbox
+
+        for (int i = 0; i < 4; i++) {
+            int x = START_X + i * LANE_WIDTH + 25;
+            int y = HIT_LINE_Y - NOTE_SIZE;
+
+            g.setColor(laneColors[i]);
+            g.drawRect(x, y, NOTE_SIZE, NOTE_SIZE);
+        }
 // Hit Line
 
-        Graphics2D g2 = (Graphics2D) g;
-
-        g2.setColor(Color.WHITE);
-        g2.setStroke(new java.awt.BasicStroke(2));
-        g2.drawLine(START_X, HIT_LINE_Y, START_X + 4 * LANE_WIDTH, HIT_LINE_Y);
-        g2.setStroke(new java.awt.BasicStroke(1));
+        g.setColor(Color.WHITE);
+        g.drawLine(START_X, HIT_LINE_Y, START_X + 4 * LANE_WIDTH, HIT_LINE_Y);
 
 // Keybinds
 
