@@ -1,7 +1,7 @@
 import javax.swing.JFrame;
 import javax.swing.Timer;
 import java.util.ArrayList;
-import java.util.List;
+import java.io.IOException;
 
 /*
  * Game.java
@@ -22,21 +22,10 @@ public class Game {
     public static final long HIT_WINDOW = 150;
 
     public Game() {
-// Falling Note Test
-        List<Note> notes = new ArrayList<>();
-// Note Config
-        notes.add(new Note(0, 3000));
-        notes.add(new Note(1, 3500));
-        notes.add(new Note(2, 4000));
-        notes.add(new Note(3, 4500));
-        notes.add(new Note(0, 5000));
-        notes.add(new Note(2, 5500));
-        notes.add(new Note(1, 6000));
-        notes.add(new Note(3, 6500));
 
-        chart = new Chart(notes);
+        chart = loadChart();
         startTime = System.currentTimeMillis();
-// End Test
+
         window = new JFrame("Rainbeat");
         panel = new Display(this);
 
@@ -52,6 +41,15 @@ public class Game {
 
         Timer timer = new Timer(16, e -> update());
         timer.start();
+    }
+
+    private Chart loadChart() {
+        try {
+            return new Chart(Chart.loadNotes("chart1.txt"));
+        } catch (IOException e) {
+            System.out.println("Could not load chart: " + e.getMessage());
+            return new Chart(new ArrayList<>());
+        }
     }
 
     private void update() {
