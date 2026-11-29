@@ -39,8 +39,7 @@ public class Inputs implements KeyListener {
         }
 
         if (lane != -1) {
-            boolean hit = game.pressLane(lane);
-            }
+            game.pressLane(lane);
         }
     }
 
