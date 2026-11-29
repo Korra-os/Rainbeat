@@ -47,6 +47,7 @@ public class Display extends JPanel {
         String hits = "Hits: " + game.getChart().getHits();
         String misses = "Misses: " + game.getChart().getMisses();
 
+        int laneCenterY = (TOP + BOTTOM) / 2;
         g.drawString(hits, 10, laneCenterY - 5);
         g.drawString(misses, 10, laneCenterY + 10); 
 
