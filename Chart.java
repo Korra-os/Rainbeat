@@ -1,6 +1,9 @@
 import java.util.List;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.io.File;
+import java.io.IOException;
+import java.util.Scanner;
 
 /*
  * Chart.java
@@ -23,6 +26,23 @@ public class Chart {
         activeNotes = new ArrayList<>();
 
         upcomingNotes.sort(Comparator.comparingLong(Note::getHitTime));
+    }
+
+    public static List<Note> loadNotes(String filename) throws IOException {
+        List<Note> notes = new ArrayList<>();
+        Scanner scanner = new Scanner(new File(filename));
+
+        while (scanner.hasNextLine()) {
+            String[] data = scanner.nextLine().split(",");
+
+            if (data.length == 2) {
+                int lane = Integer.parseInt(data[0].trim());
+                long hitTime = Long.parseLong(data[1].trim());
+                notes.add(new Note(lane, hitTime));
+            }
+        }
+        scanner.close();
+        return notes;
     }
 
     public void spawnNotes(long currentTime, long travelTime) {
