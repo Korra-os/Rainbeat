@@ -52,6 +52,7 @@ Future updates will contain a song selection menu, song synchronization with cha
 
 ## Example Input (sample.txt)
 
+```
 # Guide:
 # 0 = Lane 1 | 1 = Lane 2 | 2 = Lane 3 | 3 = Lane 4
 # Note Lane  | Comma      | Timing in milliseconds
@@ -78,6 +79,7 @@ Future updates will contain a song selection menu, song synchronization with cha
 1, 7000
 2, 7000
 3, 7000
+```
 
 ## Example Output
 
