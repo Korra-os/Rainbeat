@@ -98,6 +98,10 @@ Future updates will contain a song selection menu, song synchronization with cha
 - [ ] Settings menu to configure key bindings and optimizations for gameplay
 - [ ] Interactive song menu for users to select from a list of songs to play a map from.
 
+## Demo
+
+[Click Here](https://www.youtube.com/watch?v=G7B-KH1bGlg&feature=youtu.be)
+
 ## Author
 
 Troy Cole, [GitHub](https://github.com/Korra-os).
