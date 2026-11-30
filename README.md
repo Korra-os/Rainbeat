@@ -9,16 +9,16 @@ This project serves to test my current knowledge and what I have learned in orde
 
 ## How It Works
 
-During the MVP process of this project, users will be able to start a map from the main menu and press four keys, corresponding with four lanes, in timing with notes from each lane once the notes reach the bottom of the screen.
+The current MVP allows for users to start a chart from the main menu and press four keys, corresponding to four lanes, and time their key presses with the notes once each note hits the bottom of the screen. The user will continue to press keys corresponding with the notes until the chart has finished or the application is closed. The number of hits and misses will be displayed on the left side of the screen during this stage. Once a chart is completed, a completion screen will pop up and the user will be able to see their hit and miss counts for the chart they played. After exiting this screen, the user will then be able to play again or exit the game.
 
-Once completed, a user will be able to select any given song and press play to begin the map. When a song is selected and started, the user will be able to press four keys, corresponding with four lanes on screen, and time their key presses with the notes once each note hits the bottom of the screen. The user will continue to press keys corresponding with the notes until the song has ended, or the user chooses to quit playing the song. Once a song is completed, the user will be able to view a screen of their statistics over the song they played. After exiting this screen, the user will then be able to choose another song to play or be able to exit the game.
+Future updates will contain a song selection menu, song synchronization with charts, additional statistics, and additional features.
 
 ![System diagram](https://github.com/Korra-os/Rainbeat/blob/main/System%20Diagram.drawio.png)
 
 ## Tech Stack
 
 - **Language:** Java
-- **Libraries:** java.swing, java.awt, java.util
+- **Libraries:** javax.swing, java.awt, java.util
 - **External tools:** IDE: IntelliJ IDEA, Git, GitHub
 - **Data storage:** .txt files (for storing charts)
 
@@ -37,17 +37,37 @@ Once completed, a user will be able to select any given song and press play to b
 2. Click on the green **Code** button
 3. Select **Download ZIP**
 4. Extract the downloaded ZIP file
-5. Open a terminal inside of the extracted file
+5. Open a terminal inside of the extracted folder containing the `.java` files and `sample.txt`
 6. Compile the Java files: `javac *.java`
 7. Run the game: `java Main`
 
 ## Controls
 
-**Key    Action**
-D        Hit lane 1 (red)
-F        Hit lane 2 (green)
-J        Hit lane 3 (blue)
-K        Hit lane 4 (yellow)
+| Key | Action |
+|---|---|
+| D | Hit lane 1 (red) |
+| F | Hit lane 2 (green) |
+| J | Hit lane 3 (blue) |
+| K | Hit lane 4 (yellow) |
+
+## Example Input (sample.txt)
+
+| Note lane | Timing in ms |
+|---|---|
+| 0 | 2000 |
+| 1 | 2500 |
+| 2 | 3000 |
+| 3 | 4000 |
+
+Where 0 = lane 1, 1 = lane 2, 2 = lane 3, and 3 = lane 4
+
+## Example Output
+
+- Four notes will appear on screen in their respective lanes once a chart is started.
+- A user will be able to press D, F, J, or K to hit notes.
+- The number of hits and misses will be counted during the chart.
+- Once a chart is completed, a completion screen with the amount of hits and misses will be displayed.
+
 ## Roadmap
 
 - [x] Adding customizable charts through a .txt file
