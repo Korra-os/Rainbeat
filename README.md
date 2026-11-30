@@ -52,14 +52,32 @@ Future updates will contain a song selection menu, song synchronization with cha
 
 ## Example Input (sample.txt)
 
-| Note lane | Timing in ms |
-|---|---|
-| 0 | 2000 |
-| 1 | 2500 |
-| 2 | 3000 |
-| 3 | 4000 |
+# Guide:
+# 0 = Lane 1 | 1 = Lane 2 | 2 = Lane 3 | 3 = Lane 4
+# Note Lane  | Comma      | Timing in milliseconds
+# ==================================================
 
-Where 0 = lane 1, 1 = lane 2, 2 = lane 3, and 3 = lane 4
+# 4 Notes and 4 Lanes
+0, 2000
+1, 2500
+2, 3000
+3, 3500
+
+# Jack Testing (consecutive notes in the same lane)
+0, 4500
+0, 4650
+1, 4800
+1, 4950
+2, 5100
+2, 5250
+3, 5400
+3, 5550
+
+# 4 Notes at once
+0, 7000
+1, 7000
+2, 7000
+3, 7000
 
 ## Example Output
 
